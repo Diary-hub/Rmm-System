@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  guacd:
+    image: guacamole/guacd:latest
+    container_name: rmm-guacd
+    ports:
+      - "7000:4822" # Map Windows port 4899 to Container port 4822
+    restart: always

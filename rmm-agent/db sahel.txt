@@ -1,0 +1,143 @@
+add Net Rev to table, and use that number to calculate the Rev %
+
+each customer percent of sales in every categories, percent net 
+
+each salesman, category percent
+each salesman, customer percent,
+each salesman, customer numbers,
+use managboard infos for own
+use gpt infos for own
+
+
+----------------------------------------
+****************Product Data****************
+----------------------------------------
+Define_Vahed -> to get type of product:-
+	* Nam -> to get name of product type [box, glass, package..etc]
+
+Define_OneGroup -> to get Main Category info:-
+	* NamOne -> main category name
+	* IdCodeOne -> main category letter (this means if the NamOne is (تێست S) then the letter is S)
+
+Define_TwoGroup -> to get Sub-Main group Category info:-
+	* NamTwo -> Sub-Main category name
+	* IdCodeTwo  -> Sub-Main category letter (this means if the NamTwo is (تێست S6) then the letter is S6)
+	* IdOne -> id relation with parent category
+
+Define_Kala -> to get products info:-
+	* Id -> primary key
+	* IdCodeOne	-> relation with parent category
+	* IdCodeTwo -> relation with sub-category
+	* IdVahed -> relation with product type
+	* Nam -> product name
+	* DK_JOZ -> unit count in each product_type AKA IdVahed
+	* WK_JOZ -> Kilogram weight for each unit
+	* WK_KOL -> Kilogram weight for each unit
+	* NamBayani -> second product name [not important]
+	* NamBayani2 -> third product name [not important]
+
+
+----------------------------------------
+****************Customer/Geo Data****************
+----------------------------------------
+Define_Visitor -> to get the salesmans details:-
+	* Nam -> salesman name
+	* Id -> primary key
+
+Define_Ostan -> to get provier name AKA salesmans supervisor:-
+	* Code -> primary key
+	* NamO -> provider / supervisor name
+
+Define_City -> to get city name AKA salesman name but it means thier zone, thier name is a fuzz match:-
+	* Code -> primary key
+	* NamCI -> city / salesman name
+	* IdOstan -> provider id
+
+Define_Part -> to get city categories AKA salesman zone street names:-
+	* NamP -> street name
+	* Code -> primary key
+	* IdOstan -> provider id
+	* IdCity -> city id
+
+Define_Group -> to get customers category [restournats, markets, supermarkets,..etc]:-
+	* nam -> category name
+	
+Define_People -> to get the customers details:-
+	* ID -> customer ID / primary key
+	* Nam -> customer name
+
+Db_GPS_Zarin_8_2 -> dbo -> Mobile_Gps_Point_in_customer:-
+	* Code_Person -> customer id
+	* Lat -> longitude
+	* Lng -> latitude
+	* visitorId -> salesman id 
+	* userId -> not important
+	* D_dateConvert -> date of gps point in yyyy/mm/dd format
+
+----------------------------------------
+****************Invoice Data****************
+----------------------------------------
+ListFactorSell -> to get salesmans invoices:-
+	* idFactor -> primary key
+	* D_date -> only date in yyyy/mm/dd
+	* IdName -> Define_People id for customer
+	* idVisitor -> id for salesman
+
+KalaFactorSell -> to get each invoice details:-
+	* idFactor -> invoice id
+	* idKala -> product id
+	* KolCount -> Boxes Quantity
+	* JozCount -> Units Quantity
+	* DarsanMon -> Discount made
+	* Mon -> item price total before discount
+	* FeKOI -> item price single before discount
+	* IdAnbar -> id of storage where made the sell
+
+ListFactorBackSell -> to get salesmans return invoices:-
+	* idFactor -> primary key
+	* D_date -> only date in yyyy/mm/dd
+	* IdName -> Define_People id for customer
+	* idVisitor -> id for salesman
+
+KalaFactorBackSell -> to get each return invoices detail:-
+	* idFactor -> invoice id
+	* idKala -> product id
+	* KolCount -> Boxes Quantity returned
+	* JozCount -> Units Quantity returned
+	* DarsanMon -> Discount made
+	* Mon -> item price total before discount
+	• FeKOI -> item price single before discount
+	• IdAnbar -> id of storage where made the return
+
+Define_Anbar -> to get the storages:
+	• nam -> storage name
+	• ID -> primary key
+	• SetDeActiv -> 1 is true for deactive
+
+
+
+
+
+----------------------------------------
+****************HR Data****************
+----------------------------------------
+DefineSalaryEmployee -> to get employee data detailes
+tbl_EmployeeLeave -> get Employee Leave Detail:-
+	* idEmployee -> the emp id
+	* isDaily -> 0 to not daily 1 to daily leave
+	* CalcType -> 1 to with money leave
+	* FromDate -> start date yyyy-mm-dd
+ 	* ToDate -> end date yyyy-mm-dd
+	* FromTime -> start time
+	* ToTime -> end time
+	* Disc -> description of leave
+
+	
+
+
+
+
+
+
+
+
